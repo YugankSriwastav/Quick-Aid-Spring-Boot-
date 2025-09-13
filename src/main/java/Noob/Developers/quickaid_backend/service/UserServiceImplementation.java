@@ -12,6 +12,10 @@ import org.springframework.stereotype.Component;
 public class UserServiceImplementation implements UserDetailsService {
     @Autowired
     UserRepository userRepository;
+
+    public UserServiceImplementation(UserRepository userRepository) {
+    }
+
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
        User user = userRepository.findByUserName(username).orElseThrow(()-> new UsernameNotFoundException("Your Entered UserName " + username + "Not Found"));

@@ -1,0 +1,10 @@
+spring:
+ data:
+  mongodb:
+    uri: mongodb+srv://yuganksriwastav552:123Yuvi@yugcluster.8dgusiw.mongodb.net/?retryWrites=true&w=majority&appName=YugCluster
+    database: Quick-Aid-Compliant
+    auto-index-creation: true
+
+
+server:
+  port: 8080

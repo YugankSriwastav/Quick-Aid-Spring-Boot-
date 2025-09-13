@@ -1,11 +1,15 @@
 package Noob.Developers.quickaid_backend.entity;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import org.springframework.data.annotation.Id;
 
 import java.util.List;
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class User {
 
     @Id
@@ -26,5 +30,4 @@ public class User {
         this.role = role;
 
     }
-
 }

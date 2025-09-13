@@ -8,8 +8,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-//import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-//import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,7 +37,7 @@ public class PublicController {
 
         log.info("Create Api Start line no 43");
        Optional <User> existingUser =  userService.findByUserName(userDto.getUserName());
-        if(existingUser != null) {
+        if(existingUser.isPresent()) {
             log.error("User Already PRESENT");
             throw new UserNotCreated("Your Entered userName " + userDto.getUserName() + " Already created");
         }
@@ -50,8 +48,10 @@ public class PublicController {
 //        userDto.setPassword(passwordEncoder.encode(userDto.getPassword()));
         userDto.setRole(List.of("USER"));
 
-        UserConvertor convertor = new UserConvertor();
-        User user = convertor.DtoToUser(userDto);
+//        UserConvertor convertor = new UserConvertor();
+//        User user = convertor.DtoToUser(userDto);
+
+        User user =  userConvertor.DtoToUser(userDto);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
  ///    Ab database mein encoded password hoga bcrypt form  mein
         userService.createEntry(user);

@@ -10,10 +10,14 @@ import java.util.Optional;
 public class UserService {
 
    final UserRepository userRepository;
+   final GmailService gmailService;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, GmailService gmailService) {
         this.userRepository = userRepository;
+        this.gmailService = gmailService;
     }
+
+
 
     // hume testing ke time userRepository pe null pointer Exception
     // aaya tha testing mein jo authowired to constructor se swtich karne pe chala gya
@@ -28,6 +32,8 @@ public class UserService {
     }
 
     public User createEntry(User user) {
+
+
        return userRepository.save(user);
     }
 
